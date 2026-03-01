@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESP32 Environment Monitor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <header>
+            <h1>Environment Monitor</h1>
+            <div class="system-status" id="system-status">
+                <span class="status-dot"></span>
+                <span id="status-text">System Online</span>
+            </div>
+        </header>
+
+        <section class="cards-grid">
+            <div class="card stat-card temp-card">
+                <div class="card-icon">🌡️</div>
+                <div class="card-content">
+                    <h3>Temperature</h3>
+                    <div class="value-container">
+                        <span class="value" id="current-temp">--</span>
+                        <span class="unit">°C</span>
+                    </div>
+                    <div class="insight" id="temp-insight">Loading...</div>
+                </div>
+            </div>
+            
+            <div class="card stat-card hum-card">
+                <div class="card-icon">💧</div>
+                <div class="card-content">
+                    <h3>Humidity</h3>
+                    <div class="value-container">
+                        <span class="value" id="current-hum">--</span>
+                        <span class="unit">%</span>
+                    </div>
+                    <div class="insight" id="hum-insight">Loading...</div>
+                </div>
+            </div>
+
+            <div class="card stat-card smoke-card">
+                <div class="card-icon">🌬️</div>
+                <div class="card-content">
+                    <h3>Smoke Level</h3>
+                    <div class="value-container">
+                        <span class="value" id="current-smoke">--</span>
+                        <span class="unit"></span>
+                    </div>
+                    <div class="insight" id="smoke-insight">Loading...</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="controls">
+            <div class="time-filters">
+                <button class="filter-btn" data-minutes="1">Last 1 Min</button>
+                <button class="filter-btn" data-minutes="10">Last 10 Min</button>
+                <button class="filter-btn active" data-minutes="all">All Time</button>
+            </div>
+            <div class="last-updated">Last update: <span id="last-update-time">--</span></div>
+        </section>
+
+        <section class="charts-container">
+            <div class="card chart-card">
+                <h3>Temperature History</h3>
+                <div class="canvas-wrapper">
+                    <canvas id="tempChart"></canvas>
+                </div>
+            </div>
+            <div class="card chart-card">
+                <h3>Humidity History</h3>
+                <div class="canvas-wrapper">
+                    <canvas id="humChart"></canvas>
+                </div>
+            </div>
+            <div class="card chart-card">
+                <h3>Smoke History</h3>
+                <div class="canvas-wrapper">
+                    <canvas id="smokeChart"></canvas>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>
